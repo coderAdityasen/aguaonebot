@@ -617,11 +617,12 @@ export function routeConversation(
     }
   }
 
-  // Nepal Nepali only. A planned shop has no age, and an import license
-  // already means the firm is registered, so those two questions are skipped.
+  // Nepal Nepali only. An import license already means the firm is registered,
+  // so that question is skipped. A planned shop has no age — that skip is
+  // shared with the English tracks, using the same stored value.
   const nepalNepali = track.flovax && !track.english && track.terminal === 'pan_registration';
 
-  if (nepalNepali && currentState === 'shop_status' && matched.id === 'planning_new_shop') {
+  if (currentState === 'shop_status' && matched.id === 'planning_new_shop' && (track.english || nepalNepali)) {
     nextKey = 'opportunity';
     updated.experience = 'N/A — Planning New Shop';
   }
